@@ -1,0 +1,20 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{kt,kts}]
+indent_size = 4
+indent_style = space
+max_line_length = 140
+ktlint_code_style = ktlint_official
+ktlint_standard_no-wildcard-imports = enabled
+# 프롬프트/스웨거 설명용 긴 문자열 리터럴은 줄바꿈 규칙에서 제외한다.
+ktlint_standard_string-template-indent = disabled
+
+[*.{yaml,yml,json}]
+indent_size = 2
+indent_style = space

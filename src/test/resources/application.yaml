@@ -1,0 +1,13 @@
+spring:
+  ai:
+    google:
+      genai:
+        # 테스트는 실제 모델을 호출하지 않는다. 자동 구성이 뜨기만 하면 되므로 더미 키를 넣는다.
+        api-key: test-api-key
+        chat:
+          model: gemini-3.5-flash
+
+logging:
+  level:
+    kr.konempty.pirotbe: DEBUG
+    org.springframework.ai: WARN

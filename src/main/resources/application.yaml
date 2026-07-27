@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: PirotBE
+
+  # LLM 연동 설정.
+  # 다른 모델로 교체할 때는 build.gradle.kts 의 spring-ai-starter-model-* 스타터와 이 블록만 바꾸면 된다.
+  ai:
+    google:
+      genai:
+        # Google AI Studio 에서 발급한 API 키. 환경변수 GEMINI_API_KEY 로 주입한다.
+        api-key: ${GEMINI_API_KEY}
+        chat:
+          model: gemini-3.5-flash
+          # 타로 해석은 다소 창의적인 문장이 자연스러우므로 기본값보다 높게 둔다.
+          temperature: 1.0
+          max-output-tokens: 4096
+
+  mvc:
+    problemdetails:
+      enabled: true
+
+springdoc:
+  swagger-ui:
+    # http://localhost:8080/swagger-ui.html
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+    display-request-duration: true
+  api-docs:
+    path: /v3/api-docs
+  default-produces-media-type: application/json
